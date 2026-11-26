@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>釜山自由行 · 五天四夜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FFFCF6;--ink:#3E3A39;--coral:#F2A497;--sun:#F6D27A;--sky:#A8D3E6;--leaf:#B9DAA5;
+--bd:3px solid var(--ink);--r:24px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Huninn","PingFang TC","Noto Sans TC",sans-serif;line-height:1.7;font-size:16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:60}
+nav{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:50;background:var(--paper);border-bottom:var(--bd);display:flex;gap:8px;padding:10px 12px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;border:var(--bd);border-radius:999px;padding:2px 14px;font-size:15px;background:var(--paper)}
+nav a:nth-child(4n+1){background:var(--coral)}nav a:nth-child(4n+2){background:var(--sun)}nav a:nth-child(4n+3){background:var(--sky)}nav a:nth-child(4n){background:var(--leaf)}
+a:focus-visible,button:focus-visible,input:focus-visible+span{outline:3px dashed var(--ink);outline-offset:3px}
+main{max-width:640px;margin:0 auto;padding:68px 16px 40px}
+section{margin-top:36px}
+h2{font-size:26px;margin:0 0 14px;display:inline-block;background:var(--sun);border:var(--bd);border-radius:999px;padding:0 18px;line-height:1.5}
+.card{background:var(--paper);border:var(--bd);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.hero{background:var(--sky);border:var(--bd);border-radius:32px;overflow:hidden;margin-top:12px;text-align:center}
+.hero svg{display:block;width:100%;height:auto}
+.hero .tx{background:var(--paper);border-top:var(--bd);padding:14px 12px 18px}
+.hero h1{margin:0;font-size:40px;line-height:1.2;letter-spacing:4px}
+.hero p{margin:2px 0 12px}
+.count{display:inline-flex;gap:10px;align-items:center;background:var(--sun);border:var(--bd);border-radius:999px;padding:4px 20px;font-size:18px}
+.count b{font-size:30px}
+.flight{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flight .big{font-size:26px}
+.badge{border:var(--bd);border-radius:999px;padding:0 12px;font-size:14px;display:inline-block;line-height:1.6}
+.tl{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.tl div{text-align:center}.tl em{font-style:normal;font-size:24px;display:block}
+.tl svg{width:64px;flex:none}
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.days button{flex:none;font:inherit;color:var(--ink);background:var(--paper);border:var(--bd);border-radius:20px;padding:4px 14px;line-height:1.3;cursor:pointer;text-align:center;transition:transform .15s}
+.days button small{display:block;font-size:12px}
+.days button:active{transform:scale(.92)}
+.days button[aria-selected=true]{background:var(--coral);transform:translateY(-3px)}
+#panel{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.9) translateY(14px);opacity:0}100%{transform:none;opacity:1}}
+.dayhead{display:flex;gap:12px;align-items:center;background:var(--leaf);border:var(--bd);border-radius:var(--r);padding:10px 14px;margin-bottom:16px}
+.dayhead svg{width:60px;flex:none}.dayhead h3{margin:0;font-size:20px;line-height:1.4}.dayhead p{margin:0;font-size:14px}
+ol.line{list-style:none;margin:0;padding:0 0 0 22px;position:relative}
+ol.line::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;border-left:3px dashed var(--ink)}
+ol.line li{position:relative;margin-bottom:14px}
+ol.line li::before{content:"";position:absolute;left:-22px;top:14px;width:14px;height:14px;border:var(--bd);border-radius:50%;background:var(--sun)}
+ol.line li.must::before{background:var(--coral)}
+.it{background:var(--paper);border:var(--bd);border-radius:20px;padding:10px 14px}
+.must .it{background:#FDEBE6}
+.it .t{font-size:15px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.it h4{margin:2px 0;font-size:18px;line-height:1.4}
+.it p{margin:2px 0 0;font-size:14px;opacity:.9}
+.tag{border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:13px;line-height:1.5}
+.g-fly{background:var(--sky)}.g-car{background:var(--coral)}.g-walk{background:var(--leaf)}.g-sub{background:var(--sun)}
+.must-b{background:var(--coral);border:2px solid var(--ink);border-radius:8px;padding:0 8px;font-size:13px;transform:rotate(-4deg);display:inline-block}
+.todo{list-style:none;margin:0;padding:0}
+.todo li{margin:0}
+.todo label{display:flex;gap:12px;align-items:flex-start;padding:7px 0;cursor:pointer;border-bottom:2px dotted var(--ink)}
+.todo li:last-child label{border:0}
+.todo input{position:absolute;opacity:0;width:1px;height:1px}
+.todo .bx{flex:none;width:26px;height:26px;border:var(--bd);border-radius:9px;margin-top:2px;background:var(--paper);display:grid;place-items:center;transition:transform .2s cubic-bezier(.3,1.8,.5,1)}
+.todo input:checked+.bx{background:var(--leaf);transform:scale(1.12)}
+.todo input:checked+.bx::after{content:"";width:6px;height:12px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.todo input:checked~.tx{text-decoration:line-through;opacity:.55}
+.todo small{display:block;font-size:13px;opacity:.8}
+.cols{display:grid;gap:14px}
+.prog{height:14px;border:var(--bd);border-radius:999px;overflow:hidden;margin:0 0 8px}
+.prog i{display:block;height:100%;width:0;background:var(--coral);transition:width .4s}
+.hotel dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+.hotel dt{background:var(--sky);border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:13px;height:fit-content}
+.hotel dd{margin:0;font-size:15px;word-break:break-word}
+.steps{list-style:none;counter-reset:s;margin:8px 0 0;padding:0}.steps li{counter-increment:s;position:relative;padding:4px 0 10px 42px}.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border:var(--bd);border-radius:50%;background:var(--sun);display:grid;place-items:center;font-size:14px}
+.fact{list-style:none;margin:8px 0 0;padding:0}.fact li{margin-bottom:8px}.fact b{display:inline-block;background:var(--sky);border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:13px;margin-right:8px;line-height:1.5;font-weight:normal}
+.warn{background:var(--paper);border:2px dashed var(--ink);border-radius:16px;padding:8px 12px;font-size:14px;margin-top:8px}
+.card h3{margin:0;font-size:19px;line-height:1.5}
+footer{text-align:center;margin-top:40px;font-size:14px}
+.sun{animation:spin 30s linear infinite;transform-origin:center;transform-box:fill-box}
+.cloud{animation:drift 7s ease-in-out infinite alternate}
+.cloud.b{animation-duration:9s;animation-delay:-3s}
+.plane{animation:fly 6s ease-in-out infinite alternate}
+.wave{animation:drift 4s ease-in-out infinite alternate}
+.cap{animation:cap 9s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{from{transform:translateX(-8px)}to{transform:translateX(10px)}}
+@keyframes fly{from{transform:translate(-6px,4px) rotate(-2deg)}to{transform:translate(10px,-6px) rotate(2deg)}}
+@keyframes cap{from{transform:translateX(0)}to{transform:translateX(-46px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav aria-label="主選單"><a href="#home">首頁</a><a href="#flight">航班</a><a href="#plan">行程</a><a href="#todo">待辦</a><a href="#stay">住宿</a><a href="#tax">退稅</a><a href="#gift">伴手禮</a><a href="#before">出發前</a><a href="#bag">行李</a></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="plane" viewBox="0 0 80 40"><path d="M6 20 L50 14 L66 4 L72 6 L62 18 L74 22 L72 26 L56 24 L44 36 L38 34 L42 22 L10 26Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/><circle cx="20" cy="21" r="2" fill="#3E3A39"/></symbol>
+<symbol id="light" viewBox="0 0 50 80"><path d="M14 74 L19 28 H31 L36 74Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/><path d="M17 46 H33 L34.5 58 H15.5Z" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/><rect x="16" y="16" width="18" height="12" rx="3" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/><path d="M13 16 L25 4 L37 16Z" fill="#F2A497" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/><path d="M8 74 H42" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="car" viewBox="0 0 80 50"><rect x="4" y="12" width="72" height="26" rx="12" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/><rect x="12" y="17" width="14" height="10" rx="3" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5"/><rect x="31" y="17" width="14" height="10" rx="3" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5"/><rect x="50" y="17" width="18" height="10" rx="3" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5"/><circle cx="22" cy="40" r="7" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/><circle cx="58" cy="40" r="7" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/></symbol>
+<symbol id="caps" viewBox="0 0 80 50"><path d="M2 40 H78" stroke="#3E3A39" stroke-width="3"/><rect x="10" y="14" width="26" height="20" rx="10" fill="#F2A497" stroke="#3E3A39" stroke-width="3"/><rect x="42" y="14" width="26" height="20" rx="10" fill="#A8D3E6" stroke="#3E3A39" stroke-width="3"/><path d="M36 24 H42" stroke="#3E3A39" stroke-width="3"/><circle cx="23" cy="24" r="4" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/><circle cx="55" cy="24" r="4" fill="#FFFCF6" stroke="#3E3A39" stroke-width="2"/></symbol>
+</defs></svg>
+
+<main>
+<section id="home" style="margin-top:0">
+<div class="hero">
+<svg viewBox="0 0 400 250" role="img" aria-label="釜山插畫：廣安大橋、紅白燈塔、天空膠囊與飛機">
+<rect width="400" height="250" fill="#A8D3E6"/>
+<g class="sun"><circle cx="318" cy="56" r="26" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/><path d="M318 14v-8M318 98v8M276 56h-8M360 56h8M288 26l-6-6M348 86l6 6M348 26l6-6M288 86l-6 6" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/></g>
+<g class="cloud"><path d="M40 70h70a16 16 0 0 0-6-28 20 20 0 0 0-38-4 16 16 0 0 0-26 32z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/></g>
+<g class="cloud b"><path d="M200 110h56a13 13 0 0 0-5-22 16 16 0 0 0-30-3 13 13 0 0 0-21 25z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/></g>
+<g class="plane"><use href="#plane" x="140" y="26" width="76" height="38"/></g>
+<path d="M0 150 Q60 118 120 146 T240 140 T400 138 V250 H0Z" fill="#B9DAA5" stroke="#3E3A39" stroke-width="3"/>
+<rect x="0" y="168" width="400" height="82" fill="#8EC3DB" stroke="#3E3A39" stroke-width="3"/>
+<g stroke="#3E3A39" stroke-width="3" fill="none" stroke-linecap="round">
+<path d="M10 176 H390"/><path d="M60 176 V142 M150 176 V142 M240 176 V142"/><path d="M60 142 Q105 168 150 142 Q195 168 240 142" /><path d="M0 142 Q30 160 60 142"/><path d="M240 142 Q270 160 300 176"/></g>
+<rect x="56" y="134" width="8" height="10" fill="#F2A497" stroke="#3E3A39" stroke-width="2"/><rect x="146" y="134" width="8" height="10" fill="#F2A497" stroke="#3E3A39" stroke-width="2"/><rect x="236" y="134" width="8" height="10" fill="#F2A497" stroke="#3E3A39" stroke-width="2"/>
+<g class="wave" stroke="#FFFCF6" stroke-width="3" stroke-linecap="round" fill="none"><path d="M30 200q10-8 20 0t20 0"/><path d="M150 214q10-8 20 0t20 0"/><path d="M270 198q10-8 20 0t20 0"/><path d="M80 232q10-8 20 0t20 0"/></g>
+<use href="#light" x="300" y="94" width="50" height="80"/>
+<g class="cap"><use href="#caps" x="330" y="106" width="80" height="50"/></g>
+</svg>
+<div class="tx">
+<h1>釜山</h1><p>BUSAN · 五天四夜自由行<br>2026.12.04 – 12.08</p>
+<div class="count" aria-live="polite" id="count">計算中…</div>
+</div></div>
+</section>
+
+<section id="flight"><h2>航班</h2>
+<div class="card" style="background:#EAF4F9">
+<div class="flight"><span class="badge" style="background:var(--coral)">去程</span><span>2026/12/04（五）</span><span style="margin-left:auto">星宇航空 JX900</span></div>
+<div class="tl"><div><em>08:25</em>桃園 TPE T1</div><svg viewBox="0 0 80 40"><use href="#plane" width="80" height="40"/></svg><div><em>11:30</em>釜山 PUS</div></div></div>
+<div class="card" style="background:#FDF1D3">
+<div class="flight"><span class="badge" style="background:var(--leaf)">回程</span><span>2026/12/08（二）</span><span style="margin-left:auto">星宇航空 JX901</span></div>
+<div class="tl"><div><em>12:30</em>釜山 PUS</div><svg viewBox="0 0 80 40" style="transform:scaleX(-1)"><use href="#plane" width="80" height="40"/></svg><div><em>14:15</em>桃園 TPE T1</div></div></div>
+</section>
+
+<section id="plan"><h2>每日行程</h2>
+<div class="days" id="days" role="tablist" aria-label="選擇日期"></div>
+<div id="panel" role="tabpanel"></div>
+</section>
+
+<section id="todo"><h2>待辦清單</h2>
+<div class="card"><div class="prog"><i id="p1"></i></div><ul class="todo" id="l-todo"></ul></div>
+</section>
+
+<section id="stay"><h2>住宿資訊</h2>
+<div class="card hotel" style="background:#EEF6E8">
+<svg viewBox="0 0 120 44" width="120" aria-hidden="true"><use href="#light" x="0" y="0" width="28" height="44"/><rect x="36" y="8" width="70" height="32" rx="10" fill="#F6D27A" stroke="#3E3A39" stroke-width="3"/><path d="M50 18h10M72 18h10M50 28h10M72 28h10" stroke="#3E3A39" stroke-width="3" stroke-linecap="round"/></svg>
+<h3 style="margin:4px 0 0;font-size:20px">釜山西面皇后飯店</h3><div style="font-size:14px">Queens Hotel Seomyeon Busan · 12/04 – 12/08</div>
+<dl><dt>地址</dt><dd>56, Bujeon-ro, 釜山鎮區, 47287 釜山, 韓國</dd><dt>電話</dt><dd><a href="tel:+82518068871" style="color:var(--ink)">+82-51-8068871</a></dd><dt>入住</dt><dd>16:00–24:00（12/4 13:00 可先寄放行李）</dd><dt>退房</dt><dd>12:00 前</dd></dl></div>
+</section>
+
+<section id="tax"><h2>退稅懶人包</h2>
+<div class="card" style="background:#FDF1D3"><h3>先搞懂這四件事</h3><ul class="fact">
+<li><b>誰能退</b>持外國護照，且購物後 3 個月內出境的旅客</li>
+<li><b>買多少</b>同一天、同一間店含稅滿 15,000 韓元</li>
+<li><b>退多少</b>扣掉手續費後大約 6–9%，買越多比例越高</li>
+<li><b>哪裡退</b>店門口或櫃檯要有 Tax Free／Tax Refund 標誌；部分品牌只有特定分店可退</li></ul></div>
+<div class="card" style="background:#EAF4F9"><h3>三種退稅方式</h3><ul class="fact">
+<li><b>現場退稅</b>結帳時直接扣掉稅金，不用再辦手續（例如樂天超市）</li>
+<li><b>事後退稅</b>先付含稅價，拿退稅單，之後到機場退（美妝店、服飾店常見，這趟最常用）</li>
+<li><b>免稅店</b>本來就是免稅價，不用另外退（機場出境後的免稅店）</li></ul></div>
+<div class="card"><h3>購物當下</h3><ol class="steps">
+<li>結帳前先說要 Tax Refund，並出示護照</li>
+<li>拿到退稅單（印有 Tax Free 字樣，不是一般收據），連同收據一起收好</li>
+<li>商品先不要拆封、不要使用，海關可能會抽查</li></ol></div>
+<div class="card" style="background:#EEF6E8"><h3>12/8 金海機場怎麼退</h3><ol class="steps">
+<li>抵達國際線航廈 2 樓，先向航空公司報到、拿登機證</li>
+<li>到出境大廳的退稅自助機，掃描護照和退稅單</li>
+<li>螢幕若顯示要海關確認（可退金額超過 75,000 韓元，約單筆消費 100 萬韓元以上）：商品先不要託運，到 B24 櫃檯附近給海關查驗，再回航空公司櫃檯託運</li>
+<li>託運行李、安檢、出境審查</li>
+<li>出境後跟著地上粉紅色 Tax Refund／세금환급 指標，往 Gate 4 方向找 NICE TAX FREE 領錢</li></ol>
+<ul class="fact"><li><b>人工櫃檯</b>06:30–21:00，可領韓元、美元、日圓、Alipay</li><li><b>自助機</b>24 小時，可領韓元、Alipay、WeChat Pay</li></ul>
+<div class="warn">⏰ 12/8 預計 10:15 到機場、12:30 起飛。要退稅請一到就先辦，別等逛免稅店之後。<br>💧 超過 100ml 的化妝品、保養品，先海關確認再託運，不要帶進客艙。<br>🏙 在明洞等市區退稅機先領現金，要刷信用卡押金並在機場掃描，否則會被扣款。這趟直接在機場辦最單純。</div></div>
+</section>
+
+<section id="gift"><h2>伴手禮清單</h2>
+<div id="gifts"></div>
+<p style="font-size:13px;text-align:center;margin:0">整理自網路文章與網友討論，品項、價格和庫存以現場為準。</p>
+</section>
+
+<section id="before"><h2>出發前清單</h2>
+<div class="card"><div class="prog"><i id="p2"></i></div><ul class="todo" id="l-before"></ul></div>
+</section>
+
+<section id="bag"><h2>行李清單</h2>
+<div class="cols">
+<div class="card" style="background:#EAF4F9"><h3 style="margin:0">隨身行李</h3><ul class="todo" id="l-carry"></ul><small>⚠ 超過 100ml 的液體不能放這裡；行動電源一定要隨身。</small></div>
+<div class="card" style="background:#FDF1D3"><h3 style="margin:0">託運行李</h3><ul class="todo" id="l-check"></ul><small>⚠ 小型尖銳物品（剪刀、美工刀、叉子、刮鬍刀）與管徑 1cm 以上、收合超過 60cm 的腳架、自拍棒，一定要託運。</small></div>
+</div></section>
+<footer>Bon voyage 旅途愉快 ♡</footer>
+</main>
+
+<script>
+var D=[
+{d:"12/4",w:"五",t:"飛往釜山",s:"桃園 → 金海 → 西面、南浦洞",i:"plane",it:[
+["05:30","桃園機場第一航廈集合","","",0],
+["08:25","星宇 JX900 起飛","11:30 抵達釜山金海機場","飛機",0],
+["12:00","機場接送前往飯店","","接送",0],
+["13:00","Queens Hotel 寄放行李","辦理入住","",0],
+["13:10","那英（老奶奶）換錢所","隔壁 Money Box 匯率寫在黑板上，可先比價。換錢現場要清點鈔票再離開。","步行",0],
+["13:30","午餐：逸話亭 Ilhwajeong","白起司炭火烤肉、炭烤辣章魚","步行",1],
+["14:30","SD MEDIA 唱片行","K-POP 專輯、海報、周邊，停留 30 分～1 小時，可退稅","步行",0],
+["15:55","南浦洞（扎嘎其站下車）","BIFF 廣場吃堅果糖餅，光復路逛街，罐頭市場挖零食","地鐵",1],
+["18:30","搭地鐵回西面","晚餐與自由逛街","地鐵",0]]},
+{d:"12/5",w:"六",t:"甘川洞 · 影島",s:"包車 9 小時",i:"car",it:[
+["09:00","飯店出發","包車 9 小時","包車",0],
+["09:30","甘川洞文化村","停留 1.5 小時。小王子與狐狸雕像、彩色山城全景。坡道多，穿好走的鞋。","包車",1],
+["11:25","午餐：Shabu20 影島店","涮涮鍋吃到飽，用餐 1.5 小時","包車",0],
+["13:05","ARTE MUSEUM","沉浸式數位藝術，停留 2 小時","包車",1],
+["15:20","AGE Bakery Cafe","影島海景、拍照、外帶甜點，約 50 分鐘","包車",0],
+["17:10","返回飯店","","包車",0],
+["18:30","晚餐：九號韓牛 西面店","1++ 等級 No.9 韓牛；不吃牛可選豬五花","步行",0]]},
+{d:"12/6",w:"日",t:"龍宮寺 · 購物",s:"包車 9 小時",i:"light",it:[
+["09:00","飯店出發","包車 9 小時","包車",0],
+["09:50","海東龍宮寺","停留 1.5 小時。依海岸懸崖而建的寺廟，階梯多，注意安全。","包車",1],
+["11:30","樂天 Premium Outlets 東釜山","停留 3.5 小時（含午餐）。歐式城堡建築、品牌折扣、美食街。","包車",0],
+["15:25","Costco 釜山店","停留 2 小時，預留結帳時間。記得帶會員卡，留意行李空間與食品入境規定。","包車",0],
+["18:00","返回飯店","","包車",0]]},
+{d:"12/7",w:"一",t:"海雲台海岸",s:"滑車 · 膠囊列車 · 燈塔",i:"caps",it:[
+["09:00","飯店出發","包車 9 小時","包車",0],
+["09:45","Skyline Luge Busan","已購票：纜車＋3 次滑行，10 點開始營業，預計 2 小時","包車",1],
+["12:30","午餐：海雲台尾浦周邊","小吃或外帶為主","包車",0],
+["14:15","老虎冰淇淋大福","12:00 開始營業，外帶拍照約 25 分鐘","步行",0],
+["14:30","自然島鹽麵包","只賣鹽可頌，一袋 4 顆 12,000 韓元","步行",0],
+["14:40","海雲台天空膠囊列車","已訂 15:00 尾浦 → 青沙浦，約 30 分鐘。提早 15–20 分鐘報到。","步行",1],
+["15:30","青沙浦紅白燈塔","停留 1 小時 15 分。司機會到青沙浦等候。","包車",1],
+["18:00","返回西面皇后酒店","下班尖峰車程約 45–55 分鐘","包車",0]]},
+{d:"12/8",w:"二",t:"回家",s:"金海 → 桃園",i:"plane",it:[
+["07:30","起床、早餐","飯店附近簡單用餐","",0],
+["08:00","西面最後採買","DAISO、Olive Young、伴手禮","步行",0],
+["09:15","回飯店拿行李、退房","確認護照、手機、充電器與購物袋","",0],
+["09:30","出發前往機場","機場送機，依接送公司確認的集合時間","接送",0],
+["10:15","抵達金海機場","要退稅先到 2 樓自助機掃護照與退稅單，B24 櫃檯附近做海關確認","",0],
+["12:30","JX901 起飛","14:15 抵達桃園機場","飛機",0]]}];
+var TC={"飛機":"g-fly","接送":"g-car","包車":"g-car","步行":"g-walk","地鐵":"g-sub"};
+var TODO=[["入境卡","電子入境卡","抵達前 3 天內申報，12/1 起可辦。Group 最多 9 人，護照資料要逐一輸入。"],["換匯","換好韓元與備用台幣現金",""],["包車","確認 12/5、12/6、12/7 包車（9 小時）",""],["接機","確認機場接送集合方式與時間",""],["票","Skyline Luge 票券、天空膠囊 15:00 訂位截圖存好",""],["退稅","購物時索取 Tax Refund 退稅單","金海機場 2 樓先確認，安檢後往 Gate 4 方向的 NICE TAX FREE 領取。"]];
+var BEFORE=[["護照效期","檢查護照有效期限"],["住宿英文","訂房確認單（英文名稱、地址、電話）存手機"],["航班","去回程航班資訊截圖"],["網路","WIFI 機或網卡充電、測試"],["充電","手機、行動電源、相機充飽電"],["提早","提早 2～3 小時抵達機場"],["Costco","帶 Costco 會員卡"],["免稅","整理伴手禮預算與行李空間"]];
+var CARRY=["護照","台幣現金","WIFI 機","手機（廣角鏡、充電線）","耳機","錢包","化妝包／面紙","筆／訂房簽證／機票簽證","行動電源","旅遊手冊／折價券"];
+var CHECK=["換洗衣物","個人生理用品","盥洗用具","充電器、轉接頭","雨傘","必備藥物"];
+function $(i){return document.getElementById(i)}
+function save(k,v){try{localStorage.setItem("busan:"+k,v?"1":"")}catch(e){}}
+function load(k){try{return localStorage.getItem("busan:"+k)==="1"}catch(e){return false}}
+function list(id,arr,pre,prog){
+ var ul=$(id);ul.innerHTML="";
+ arr.forEach(function(a,n){var k=pre+n,t=typeof a==="string"?a:a[1],sm=typeof a==="string"?"":(a[2]||"");
+  var li=document.createElement("li");li.innerHTML='<label><input type="checkbox"><span class="bx"></span><span class="tx">'+t+(sm?'<small>'+sm+'</small>':'')+'</span></label>';
+  var c=li.querySelector("input");c.checked=load(k);
+  c.addEventListener("change",function(){save(k,c.checked);if(prog)bar(id,prog)});ul.appendChild(li)});
+ if(prog)bar(id,prog)}
+function bar(id,p){var c=$(id).querySelectorAll("input"),n=0;c.forEach(function(x){if(x.checked)n++});$(p).style.width=(c.length?n/c.length*100:0)+"%"}
+function show(n){
+ var b=document.querySelectorAll("#days button");b.forEach(function(x,i){x.setAttribute("aria-selected",i===n)});
+ var d=D[n],h='<div class="dayhead"><svg viewBox="0 0 80 50" aria-hidden="true"><use href="#'+d.i+'"/></svg><div><h3>DAY '+(n+1)+' · '+d.t+'</h3><p>'+d.d+'（'+d.w+'）· '+d.s+'</p></div></div><ol class="line">';
+ d.it.forEach(function(x){h+='<li'+(x[4]?' class="must"':'')+'><div class="it"><div class="t"><b>'+x[0]+'</b>'+(x[3]?'<span class="tag '+TC[x[3]]+'">'+x[3]+'</span>':'')+(x[4]?'<span class="must-b">必去</span>':'')+'</div><h4>'+x[1]+'</h4>'+(x[2]?'<p>'+x[2]+'</p>':'')+'</div></li>'});
+ var p=$("panel");p.innerHTML=h+'</ol>';p.style.animation="none";void p.offsetWidth;p.style.animation=""}
+D.forEach(function(d,n){var b=document.createElement("button");b.setAttribute("role","tab");b.innerHTML='DAY '+(n+1)+'<small>'+d.d+'（'+d.w+'）</small>';b.onclick=function(){show(n)};$("days").appendChild(b)});
+show(0);
+list("l-todo",TODO,"t","p1");list("l-before",BEFORE,"b","p2");list("l-carry",CARRY,"c");list("l-check",CHECK,"k");
+var G=[["網友熱推（脆／Threads 常被推薦）","#FDEBE6",[["","堅果糖餅","南浦洞 BIFF 廣場現做現吃"],["","韓國海苔、海苔酥","送人最保險，南浦洞和超市都買得到"],["","蜂蜜奶油杏仁果","南浦洞必買伴手禮"],["","香蕉餅乾","超市人氣榜常客，據說是 Jennie 最愛"],["","ORION 水果剝皮軟糖","超市人氣榜常客"],["","ZOOM 定妝噴霧（大創）","鄭瑄茉聯名，Threads 討論度高"]]],
+["大創 DAISO（12/8 西面採買）","#FDF1D3",[["","魚板湯包","約台幣 45 元，便宜好送"],["","迷你藥果","小份量，適合發給同事"],["","ZOOM 系列彩妝","定妝噴霧、粉底、氣墊，多數不到台幣 110 元"],["","凡士林面膜、臥蠶筆","常缺貨，看到先買"],["","Boncept 凝膠眼線膏",""],["","PDRN 隨身包精華",""]]],
+["樂天超市 Lotte Mart","#EAF4F9",[["","水果剝皮軟糖",""],["","香蕉餅乾",""],["","泡麵、海苔","挑自己愛的口味，重量也要算進行李"],["","結帳會直接扣稅","現場退稅，記得帶護照"]]],
+["Olive Young 推薦","#EEF6E8",[["","義大利麵餅乾","大蒜蕃茄、蘑菇奶油口味"],["","貝果餅乾","零食區人氣款"],["","MEDIHEAL 面膜、護膚棉片",""],["","Torriden 透明質酸精華",""],["","ANua、ROUND LAB","保養人氣品牌"],["","fwee、freshian 彩妝","freshian 蛋型胭脂膏"],["","S.NATURE 水角鯊烷保濕霜",""],["","結帳前先說 Tax Refund","美妝店用事後退稅，拿退稅單"]]]];
+G.forEach(function(g,n){var c=document.createElement("div");c.className="card";c.style.background=g[1];c.innerHTML='<h3>'+g[0]+'</h3><ul class="todo" id="l-g'+n+'"></ul>';$("gifts").appendChild(c);list("l-g"+n,g[2],"g"+n+"-")});
+function tick(){var ms=new Date("2026-12-04T08:25:00+08:00")-new Date(),e=$("count");
+ if(ms<=0){e.textContent="旅程進行中！出發囉 ✈";return}
+ var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);e.innerHTML='距離出發 <b>'+d+'</b> 天 <b>'+h+'</b> 小時'}
+tick();setInterval(tick,60000);
+</script>
+</body>
+</html>
